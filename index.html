@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id" class="dark"> <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPK Influencer SAW - Tailwind Version</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class', // Wajib untuk toggle tema
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                },
+            },
+        };
+    </script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="text-slate-800 dark:text-slate-200">
+
+    <header class="sticky top-0 z-40 bg-white/60 dark:bg-slate-900/50 backdrop-blur-lg border-b border-slate-200 dark:border-slate-800">
+        <div class="container mx-auto px-4 h-16 flex items-center justify-between">
+            <a class="text-lg font-bold" href="#">EndorseMatch</a>
+            <button id="theme-toggle" class="h-10 w-10 flex items-center justify-center rounded-full border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                <svg id="theme-icon-dark" class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                <svg id="theme-icon-light" class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm-.707 10.607a1 1 0 010-1.414l.707-.707a1 1 0 111.414 1.414l-.707.707a1 1 0 01-1.414 0zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd" fill-rule="evenodd"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 mt-6">
+        <div class="flex flex-wrap -mx-4">
+            <div class="w-full lg:w-7/12 px-4 mb-6 lg:mb-0">
+                <div class="bg-white/60 dark:bg-slate-800/60 backdrop-blur-xl rounded-2xl shadow-lg border border-slate-200/80 dark:border-slate-700/80">
+                    <div class="p-4 border-b border-slate-200/80 dark:border-slate-700/80 flex justify-between items-center">
+                        <h4 class="text-xl font-semibold">Hasil Perankingan</h4>
+                        <div class="flex space-x-2">
+                            <button id="export-pdf" class="px-3 py-1.5 rounded-md font-semibold text-sm transition-colors duration-200 bg-red-100 text-red-700 hover:bg-red-200 dark:bg-red-900/50 dark:text-red-300 dark:hover:bg-red-900">PDF</button>
+                            <button id="export-excel" class="px-3 py-1.5 rounded-md font-semibold text-sm transition-colors duration-200 bg-green-100 text-green-700 hover:bg-green-200 dark:bg-green-900/50 dark:text-green-300 dark:hover:bg-green-900">Excel</button>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div id="recommendation" class="p-4 mb-4 text-sm text-indigo-800 rounded-lg bg-indigo-100 dark:bg-indigo-900/50 dark:text-indigo-300"></div>
+                        <div class="overflow-x-auto"><table id="result-table" class="w-full text-sm">
+                            <thead><tr class="border-b dark:border-slate-700"><th class="p-2 text-left font-medium text-slate-500 dark:text-slate-400">Peringkat</th><th class="p-2 text-left font-medium text-slate-500 dark:text-slate-400">Nama</th><th class="p-2 text-left font-medium text-slate-500 dark:text-slate-400">Skor</th></tr></thead>
+                            <tbody id="result-table-body"></tbody>
+                        </table></div>
+                    </div>
+                </div>
+
+                <div class="mt-6 bg-white/60 dark:bg-slate-800/60 backdrop-blur-xl rounded-2xl shadow-lg border border-slate-200/80 dark:border-slate-700/80">
+                    <div class="p-4 border-b border-slate-200/80 dark:border-slate-700/80 flex justify-between items-center">
+                        <h4 class="text-xl font-semibold">Data Alternatif</h4>
+                        <button id="add-influencer-btn" class="px-4 py-2 rounded-lg font-semibold transition-colors duration-200 bg-indigo-600 hover:bg-indigo-700 text-white">+ Tambah</button>
+                    </div>
+                    <div class="p-4"><div class="overflow-x-auto"><table class="w-full text-sm">
+                        <thead><tr class="border-b dark:border-slate-700"><th class="p-2 text-left font-medium text-slate-500 dark:text-slate-400">Nama</th><th class="p-2 text-left font-medium text-slate-500 dark:text-slate-400">Followers</th><th class="p-2 text-left font-medium text-slate-500 dark:text-slate-400">Eng.</th><th class="p-2 text-left font-medium text-slate-500 dark:text-slate-400">Fit</th><th class="p-2 text-left font-medium text-slate-500 dark:text-slate-400">Biaya</th><th class="p-2 text-left font-medium text-slate-500 dark:text-slate-400">Exp.</th><th class="p-2 text-left font-medium text-slate-500 dark:text-slate-400">Aksi</th></tr></thead>
+                        <tbody id="influencer-table-body"></tbody>
+                    </table></div></div>
+                </div>
+            </div>
+
+            <div class="w-full lg:w-5/12 px-4">
+                <div class="bg-white/60 dark:bg-slate-800/60 backdrop-blur-xl rounded-2xl shadow-lg border border-slate-200/80 dark:border-slate-700/80">
+                    <div class="p-4 border-b border-slate-200/80 dark:border-slate-700/80"><h4 class="text-xl font-semibold">Dashboard</h4></div>
+                    <div class="p-4 space-y-6">
+                        <div><h6 class="font-semibold mb-2">Bobot Kriteria</h6><div class="h-64"><canvas id="criteriaChart"></canvas></div></div>
+                        <div><h6 class="font-semibold mb-2">Skor Akhir</h6><div class="h-64"><canvas id="scoreChart"></canvas></div></div>
+                    </div>
+                </div>
+
+                <div class="mt-6 bg-white/60 dark:bg-slate-800/60 backdrop-blur-xl rounded-2xl shadow-lg border border-slate-200/80 dark:border-slate-700/80">
+                    <div class="p-4 border-b border-slate-200/80 dark:border-slate-700/80"><h4 class="text-xl font-semibold">Manajemen Kriteria</h4></div>
+                    <div class="p-4">
+                        <form id="criteria-form" class="space-y-3">
+                            <div><label for="c1" class="block mb-1 text-sm font-medium text-slate-700 dark:text-slate-300">C1 - Followers</label><div class="flex items-center"><input type="range" min="0" max="1" step="0.01" id="c1" class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer"><span id="c1_val" class="ml-3 font-mono text-sm w-10 text-right"></span></div></div>
+                            <div><label for="c2" class="block mb-1 text-sm font-medium text-slate-700 dark:text-slate-300">C2 - Engagement Rate</label><div class="flex items-center"><input type="range" min="0" max="1" step="0.01" id="c2" class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer"><span id="c2_val" class="ml-3 font-mono text-sm w-10 text-right"></span></div></div>
+                            <div><label for="c3" class="block mb-1 text-sm font-medium text-slate-700 dark:text-slate-300">C3 - Kesesuaian Brand</label><div class="flex items-center"><input type="range" min="0" max="1" step="0.01" id="c3" class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer"><span id="c3_val" class="ml-3 font-mono text-sm w-10 text-right"></span></div></div>
+                            <div><label for="c4" class="block mb-1 text-sm font-medium text-slate-700 dark:text-slate-300">C4 - Biaya (Cost)</label><div class="flex items-center"><input type="range" min="0" max="1" step="0.01" id="c4" class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer"><span id="c4_val" class="ml-3 font-mono text-sm w-10 text-right"></span></div></div>
+                            <div><label for="c5" class="block mb-1 text-sm font-medium text-slate-700 dark:text-slate-300">C5 - Pengalaman</label><div class="flex items-center"><input type="range" min="0" max="1" step="0.01" id="c5" class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer"><span id="c5_val" class="ml-3 font-mono text-sm w-10 text-right"></span></div></div>
+                            <button type="submit" class="w-full px-4 py-2 rounded-lg font-semibold transition-colors duration-200 bg-green-600 hover:bg-green-700 text-white">Simpan Bobot</button>
+                            <small id="weight-error" class="block text-center text-red-500 mt-2"></small>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <div id="influencer-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity duration-300">
+        <div class="bg-white/60 dark:bg-slate-800/60 backdrop-blur-xl rounded-2xl shadow-lg border border-slate-200/80 dark:border-slate-700/80 w-full max-w-md">
+            <div class="p-4 border-b border-slate-200/80 dark:border-slate-700/80 flex justify-between items-center">
+                <h5 class="text-xl font-semibold">Tambah Influencer</h5>
+                <button data-close-modal class="text-2xl font-light leading-none text-slate-500 hover:text-slate-800 dark:hover:text-slate-200">&times;</button>
+            </div>
+            <div class="p-4">
+                <form id="influencer-form" class="space-y-3">
+                    <input type="text" class="w-full bg-slate-100 dark:bg-slate-900/70 border border-slate-300 dark:border-slate-700 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition" id="name" placeholder="Nama Influencer" required>
+                    <input type="number" class="w-full bg-slate-100 dark:bg-slate-900/70 border border-slate-300 dark:border-slate-700 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition" id="followers" placeholder="Jumlah Followers (cth: 50000)" required>
+                    <input type="number" step="0.01" class="w-full bg-slate-100 dark:bg-slate-900/70 border border-slate-300 dark:border-slate-700 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition" id="engagement" placeholder="Engagement Rate % (cth: 4.5)" required>
+                    <input type="number" min="1" max="5" class="w-full bg-slate-100 dark:bg-slate-900/70 border border-slate-300 dark:border-slate-700 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition" id="brand-fit" placeholder="Kesesuaian Brand (1-5)" required>
+                    <input type="number" class="w-full bg-slate-100 dark:bg-slate-900/70 border border-slate-300 dark:border-slate-700 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition" id="cost" placeholder="Biaya Endorse Rp (cth: 5000000)" required>
+                    <input type="number" min="1" max="5" class="w-full bg-slate-100 dark:bg-slate-900/70 border border-slate-300 dark:border-slate-700 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition" id="experience" placeholder="Pengalaman Endorse (1-5)" required>
+                    <button type="submit" class="w-full px-4 py-2 rounded-lg font-semibold transition-colors duration-200 bg-indigo-600 hover:bg-indigo-700 text-white">Simpan Data</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

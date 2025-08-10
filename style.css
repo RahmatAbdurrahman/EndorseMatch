@@ -1,0 +1,38 @@
+/* style.css */
+body {
+    font-family: 'Inter', sans-serif;
+    transition: background-image 0.4s ease;
+    background-attachment: fixed;
+}
+
+.light-theme {
+    background-image: linear-gradient(to right, #e0e7ff, #fef3c7);
+}
+
+.dark-theme {
+    background-image: linear-gradient(to bottom right, #0f172a, #1e293b);
+}
+
+/* Logika untuk menampilkan/menyembunyikan ikon tema */
+.dark-theme #theme-icon-dark {
+    display: none;
+}
+.light-theme #theme-icon-light {
+    display: none;
+}
+
+/* Style kustom untuk thumb pada range input agar cocok dengan tema */
+.dark-theme input[type="range"]::-webkit-slider-thumb { background: #818cf8; }
+.dark-theme input[type="range"]::-moz-range-thumb { background: #818cf8; border: none; }
+.light-theme input[type="range"]::-webkit-slider-thumb { background: #4f46e5; }
+.light-theme input[type="range"]::-moz-range-thumb { background: #4f46e5; border: none; }
+
+/* Style dasar untuk thumb, karena tidak bisa di-apply dengan Tailwind */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  cursor: pointer;
+}
